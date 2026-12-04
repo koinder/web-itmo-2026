@@ -1,5 +1,5 @@
 import React from 'react';
-import {useNavigate} from "react-router-dom";
+import {useNavigate, Link} from "react-router-dom";
 
 const Navigation = ({login}) => {
 
@@ -14,7 +14,7 @@ const Navigation = ({login}) => {
                         router("/")
                     }}>Home</a>
                 </li>
-                <li><a href="">Users</a></li>
+                <li><Link to="/users">Users</Link></li>
                 {login
                     ?
                     <li>
