@@ -9,7 +9,10 @@ const Navigation = ({user, setPage}) => {
                         event.preventDefault()
                     }}>Home</a>
                 </li>
-                <li><a href="">Users</a></li>
+                <li><a href="" onClick={(event) => {
+                    event.preventDefault()
+                    setPage('users')
+                }}>Users</a></li>
                 {user
                     ?
                     <li>

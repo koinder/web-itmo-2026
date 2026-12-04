@@ -7,6 +7,7 @@ import Middle from "./components/Middle/Middle";
 import Footer from "./components/Footer/Footer";
 import Header from "./components/Header/Header";
 import {Register} from "./components/Header/EnterOrRegister/EnterOrRegister";
+import User from "./components/Middle/Main/User/User";
 
 function App({users: initialUsers, postsData}) {
 
@@ -37,6 +38,8 @@ function App({users: initialUsers, postsData}) {
                 return (<Enter users={users} setUser={setUser} setPage={setPage}/>)
             case 'register':
                 return (<Register users={users} createUser={createUser} setPage={setPage}/>)
+            case 'users':
+                return (<User users={users}/>)
             case 'writePost':
                 return (<WritePost createPost={createPost} setPage={setPage}/>)
         }
