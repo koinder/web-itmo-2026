@@ -1,15 +1,17 @@
 import React from 'react';
 
-const Index = () => {
+const Index = ({posts}) => {
     return (
         <div>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ad eos maxime minima odit ratione tenetur veniam!
-            Animi autem deleniti dicta dolore et excepturi impedit inventore, ipsa iste iure laborum magni minus, modi
-            mollitia perferendis praesentium quae quos rem sequi sint sit temporibus vitae voluptatibus. Accusamus ad
-            adipisci alias aliquid aperiam, architecto consequatur culpa dicta et eveniet fuga fugit ipsa iure iusto
-            nobis numquam, omnis quam quasi qui quia reiciendis repudiandae sunt suscipit voluptate voluptatem. Ea,
-            eligendi enim, facilis ipsam molestias necessitatibus nesciunt nobis non perspiciatis provident quam, qui
-            quidem sit. A aspernatur commodi distinctio eum minima nam quia quo, voluptatibus.
+            {posts.map((post) => (
+                <article key={post.id}>
+                    <h2 className="title">{post.title}</h2>
+                    <div className="body"><p>{post.text}</p></div>
+                    <div className="footer">
+                        <span className="right">Comments: {post.comments?.length ?? 0}</span>
+                    </div>
+                </article>
+            ))}
         </div>
     );
 };

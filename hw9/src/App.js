@@ -2,7 +2,7 @@ import './App.css';
 import Enter from "./components/Middle/Main/Enter/Enter";
 import WritePost from "./components/Middle/Main/WritePost/WritePost";
 import Index from "./components/Middle/Main/Index/Index";
-import React, {useCallback, useState} from "react";
+import React, {useCallback, useState, useMemo} from "react";
 import Middle from "./components/Middle/Middle";
 import Footer from "./components/Footer/Footer";
 import Header from "./components/Header/Header";
@@ -15,6 +15,7 @@ function App({users: initialUsers, postsData}) {
     const [page, setPage] = useState('index')
     const [posts, setPosts] = useState(postsData)
     const [users, setUsers] = useState(initialUsers)
+    const sortedPosts = useMemo(() => [...posts].sort((a, b) => b.id - a.id), [posts])
 
     const createPost = useCallback((post) => {
         setPosts((posts) => {
@@ -33,7 +34,7 @@ function App({users: initialUsers, postsData}) {
     const getPage = useCallback((page) => {
         switch (page) {
             case 'index':
-                return (<Index/>)
+                return (<Index posts={sortedPosts}/>)
             case 'enter':
                 return (<Enter users={users} setUser={setUser} setPage={setPage}/>)
             case 'register':
@@ -43,13 +44,13 @@ function App({users: initialUsers, postsData}) {
             case 'writePost':
                 return (<WritePost createPost={createPost} setPage={setPage}/>)
         }
-    }, [users, createUser, createPost])
+    }, [users, createUser, createPost, sortedPosts])
 
     return (
         <div className="App">
             <Header setUser={setUser} setPage={setPage} user={user}/>
             <Middle
-                posts={posts}
+                posts={sortedPosts}
                 page={getPage(page)}
             />
             <Footer userCount={users.length} postCount={posts.length}/>

@@ -7,13 +7,13 @@ const Aside = ({posts}) => {
     const sortedPosts = useMemo(() => {
         if (!posts)
             return []
-        return posts.sort((a, b) => b.id - a.id).slice(0, 2)
+        return posts.slice(0, 2)
     }, [posts])
 
     return (
         <aside className={cl.sidePosts}>
             {sortedPosts.map((post) =>
-                <Section post={post} key={post.title}/>
+                <Section post={post} key={post.id}/>
             )}
         </aside>
     );
