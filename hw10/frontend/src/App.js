@@ -5,6 +5,7 @@ import {BrowserRouter, Route, Routes, Navigate, Link} from "react-router-dom";
 import Application from "./Application";
 import axios from "axios";
 import User from "./components/Middle/Main/User/User";
+import {Register} from "./components/Header/EnterOrRegister/EnterOrRegister";
 
 function App() {
 
@@ -46,6 +47,10 @@ function App() {
                     <Route
                         exact path={'/enter'}
                         element={<Application login={login} page={<Enter setLogin={setLogin}/>}/>}
+                    />
+                    <Route
+                        path="/register"
+                        element={<Application setLogin={setLogin} login={login} page={<Register setLogin={setLogin}/>}/>}
                     />
                     <Route
                         path="/users"

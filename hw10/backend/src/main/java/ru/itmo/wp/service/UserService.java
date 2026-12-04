@@ -1,6 +1,7 @@
 package ru.itmo.wp.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import ru.itmo.wp.domain.Post;
 import ru.itmo.wp.domain.User;
 import ru.itmo.wp.form.UserCredentials;
@@ -20,6 +21,7 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
+    @Transactional
     public User register(UserCredentials userCredentials) {
         User user = new User();
         user.setLogin(userCredentials.getLogin());
