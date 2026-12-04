@@ -6,17 +6,26 @@ import React, {useCallback, useState} from "react";
 import Middle from "./components/Middle/Middle";
 import Footer from "./components/Footer/Footer";
 import Header from "./components/Header/Header";
+import {Register} from "./components/Header/EnterOrRegister/EnterOrRegister";
 
-function App({users, postsData}) {
+function App({users: initialUsers, postsData}) {
 
     const [user, setUser] = useState(null)
     const [page, setPage] = useState('index')
     const [posts, setPosts] = useState(postsData)
+    const [users, setUsers] = useState(initialUsers)
 
     const createPost = useCallback((post) => {
         setPosts((posts) => {
             const maxId = Math.max(...posts.map((post) => post.id)) + 1
             return [...posts, {...post, id: maxId}]
+        })
+    }, [])
+
+    const createUser = useCallback((user) => {
+        setUsers((users) => {
+            const id = Math.max(0, ...users.map((user) => user.id)) + 1
+            return [...users, {...user, id}]
         })
     }, [])
 
@@ -26,10 +35,12 @@ function App({users, postsData}) {
                 return (<Index/>)
             case 'enter':
                 return (<Enter users={users} setUser={setUser} setPage={setPage}/>)
+            case 'register':
+                return (<Register users={users} createUser={createUser} setPage={setPage}/>)
             case 'writePost':
                 return (<WritePost createPost={createPost} setPage={setPage}/>)
         }
-    }, [])
+    }, [users, createUser, createPost])
 
     return (
         <div className="App">
