@@ -7,7 +7,7 @@ const EnterOrRegister = ({user, setUser, setPage}) => {
             {user
                 ?
                 <>
-                    {user.login}
+                    {user.name} ({user.login})
                     <a href="#" onClick={(event) => {
                         setUser(null)
                         event.preventDefault()

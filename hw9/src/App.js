@@ -38,7 +38,7 @@ function App({users, postsData}) {
                 posts={posts}
                 page={getPage(page)}
             />
-            <Footer/>
+            <Footer userCount={users.length} postCount={posts.length}/>
         </div>
     );
 }
