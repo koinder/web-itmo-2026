@@ -25,6 +25,21 @@ function App({users: initialUsers, postsData}) {
         })
     }, [])
 
+    const addComment = useCallback((postId, text) => {
+        setPosts((posts) => posts.map((post) => {
+            if (post.id !== postId) return post
+
+            const comments = post.comments ?? []
+            let maxId = 0
+            for (const comment of comments) {
+                maxId = Math.max(maxId, comment.id)
+            }
+            const newComment = {id: maxId + 1, author: user.login, text}
+            const updatedComments = [...comments, newComment]
+            return {...post, comments: updatedComments}
+        }))
+    }, [user])
+
     const createUser = useCallback((user) => {
         setUsers((users) => {
             const id = Math.max(0, ...users.map((user) => user.id)) + 1
@@ -46,10 +61,10 @@ function App({users: initialUsers, postsData}) {
                 return (<WritePost createPost={createPost} setPage={setPage}/>)
             default: {
                 const post = sortedPosts.find((post) => post.id === page)
-                return post ? (<Post post={post} showComments/>) : (<p>Page not found.</p>)
+                return post ? (<Post key={post.id} post={post} showComments addComment={user ? addComment : null}/>) : (<p>Page not found.</p>)
             }
         }
-    }, [users, createUser, createPost, sortedPosts])
+    }, [users, createUser, createPost, sortedPosts, user, addComment])
 
     return (
         <div className="App">

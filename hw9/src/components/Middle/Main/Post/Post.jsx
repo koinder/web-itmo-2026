@@ -1,7 +1,16 @@
-import React from 'react';
+import React, {useState} from 'react';
 
-const Post = ({post, setPage, showComments = false}) => {
+const Post = ({post, setPage, showComments = false, addComment}) => {
     const comments = post.comments ?? []
+    const [text, setText] = useState('')
+
+    const handleSubmit = (event) => {
+        event.preventDefault()
+        const comment = text.trim()
+        if (!comment) return
+        addComment(post.id, comment)
+        setText('')
+    }
 
     return (
         <article>
@@ -30,6 +39,13 @@ const Post = ({post, setPage, showComments = false}) => {
                             ))}
                         </ul>
                     )}
+                    {addComment ? (
+                        <form onSubmit={handleSubmit}>
+                            <label htmlFor="comment-text">Comment</label>
+                            <textarea id="comment-text" value={text} onChange={(event) => setText(event.target.value)}/>
+                            <button type="submit" disabled={!text.trim()}>Add comment</button>
+                        </form>
+                    ) : <p>Sign in to comment.</p>}
                 </section>
             )}
         </article>
