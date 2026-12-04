@@ -4,8 +4,6 @@ import axios from "axios";
 
 const EnterOrRegister = ({login, setLogin}) => {
 
-    const router = useNavigate()
-
     return (
         <div className="enter-or-register-box">
             {login
@@ -22,10 +20,7 @@ const EnterOrRegister = ({login, setLogin}) => {
                 </>
                 :
                 <>
-                    <a href="#" onClick={(event) => {
-                        router("/enter")
-                        event.preventDefault()
-                    }}>Enter</a>
+                    <Link to="/enter">Enter</Link>
                     <Link to="/register">Register</Link>
                 </>
             }
