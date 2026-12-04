@@ -8,6 +8,7 @@ import Footer from "./components/Footer/Footer";
 import Header from "./components/Header/Header";
 import {Register} from "./components/Header/EnterOrRegister/EnterOrRegister";
 import User from "./components/Middle/Main/User/User";
+import Post from "./components/Middle/Main/Post/Post";
 
 function App({users: initialUsers, postsData}) {
 
@@ -34,7 +35,7 @@ function App({users: initialUsers, postsData}) {
     const getPage = useCallback((page) => {
         switch (page) {
             case 'index':
-                return (<Index posts={sortedPosts}/>)
+                return (<Index posts={sortedPosts} setPage={setPage}/>)
             case 'enter':
                 return (<Enter users={users} setUser={setUser} setPage={setPage}/>)
             case 'register':
@@ -43,6 +44,10 @@ function App({users: initialUsers, postsData}) {
                 return (<User users={users}/>)
             case 'writePost':
                 return (<WritePost createPost={createPost} setPage={setPage}/>)
+            default: {
+                const post = sortedPosts.find((post) => post.id === page)
+                return post ? (<Post post={post} showComments/>) : (<p>Page not found.</p>)
+            }
         }
     }, [users, createUser, createPost, sortedPosts])
 
@@ -51,6 +56,7 @@ function App({users: initialUsers, postsData}) {
             <Header setUser={setUser} setPage={setPage} user={user}/>
             <Middle
                 posts={sortedPosts}
+                setPage={setPage}
                 page={getPage(page)}
             />
             <Footer userCount={users.length} postCount={posts.length}/>

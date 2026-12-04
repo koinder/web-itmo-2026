@@ -2,7 +2,7 @@ import React, {useMemo} from 'react';
 import Section from "./Section/Section";
 import cl from './Aside.module.css'
 
-const Aside = ({posts}) => {
+const Aside = ({posts, setPage}) => {
 
     const sortedPosts = useMemo(() => {
         if (!posts)
@@ -13,7 +13,7 @@ const Aside = ({posts}) => {
     return (
         <aside className={cl.sidePosts}>
             {sortedPosts.map((post) =>
-                <Section post={post} key={post.id}/>
+                <Section post={post} key={post.id} setPage={setPage}/>
             )}
         </aside>
     );

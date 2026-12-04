@@ -1,16 +1,11 @@
 import React from 'react';
+import Post from "../Post/Post";
 
-const Index = ({posts}) => {
+const Index = ({posts, setPage}) => {
     return (
         <div>
             {posts.map((post) => (
-                <article key={post.id}>
-                    <h2 className="title">{post.title}</h2>
-                    <div className="body"><p>{post.text}</p></div>
-                    <div className="footer">
-                        <span className="right">Comments: {post.comments?.length ?? 0}</span>
-                    </div>
-                </article>
+                <Post key={post.id} post={post} setPage={setPage}/>
             ))}
         </div>
     );

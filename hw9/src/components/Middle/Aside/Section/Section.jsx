@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Section = ({post}) => {
+const Section = ({post, setPage}) => {
     return (
         <section>
             <div className="header">
@@ -10,7 +10,10 @@ const Section = ({post}) => {
                 {post.text}
             </div>
             <div className="footer">
-                <a href="#">View all</a>
+                <a href="#" onClick={(event) => {
+                    event.preventDefault()
+                    setPage(post.id)
+                }}>View all</a>
             </div>
         </section>
     );
