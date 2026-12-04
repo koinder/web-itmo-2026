@@ -62,6 +62,10 @@ function App() {
                         element={renderPage()}
                     />
                     <Route
+                        path="/posts/:id"
+                        element={renderPage()}
+                    />
+                    <Route
                         exact path={'/enter'}
                         element={renderPage(<Enter setLogin={setLogin}/>)}
                     />
