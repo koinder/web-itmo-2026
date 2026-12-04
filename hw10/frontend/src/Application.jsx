@@ -12,17 +12,28 @@ function Application({page, login, setLogin, postsVersion, reloadPosts}) {
     const [postsError, setPostsError] = useState(false)
 
     useEffect(() => {
-        let active = true
-        axios.get("/api/posts").then((response)=>{
-            if (!active) return
-            setPosts(response.data)
-            setPostsError(false)
-        }).catch((error)=>{
-            if (!active) return
-            setPostsError(true)
-            console.log(error)
-        })
-        return () => { active = false }
+        const controller = new AbortController()
+        let timer
+
+        async function loadPosts(firstLoad = false) {
+            try {
+                const response = await axios.get("/api/posts", {timeout: 10000, signal: controller.signal})
+                if (controller.signal.aborted) return
+                setPosts(response.data)
+                setPostsError(false)
+            } catch (error) {
+                if (controller.signal.aborted) return
+                if (firstLoad) setPostsError(true)
+                console.log(error)
+            }
+            timer = setTimeout(loadPosts, 2000)
+        }
+
+        loadPosts(true)
+        return () => {
+            controller.abort()
+            clearTimeout(timer)
+        }
     }, [postsVersion]);
 
 
