@@ -16,6 +16,7 @@ main article .information {
 }
 
 main article .body {
+    white-space: pre-wrap;
     border-left: 4px solid var(--border-color);
     padding-left: 0.75rem;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;

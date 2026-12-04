@@ -1,6 +1,5 @@
 import './App.css';
 import Enter from "./components/Middle/Main/Enter/Enter";
-import Index from "./components/Middle/Main/Index/Index";
 import React, {useEffect, useState} from "react";
 import {BrowserRouter, Route, Routes, Navigate, Link} from "react-router-dom";
 import Application from "./Application";
@@ -42,7 +41,7 @@ function App() {
                 <Routes>
                     <Route
                         index={true}
-                        element={<Application setLogin={setLogin} login={login} page={<Index/>}/>}
+                        element={<Application setLogin={setLogin} login={login}/>}
                     />
                     <Route
                         exact path={'/enter'}

@@ -1,15 +1,21 @@
 import React from 'react';
 
-const Index = () => {
+const Index = ({posts, error}) => {
+    if (error) return <p role="alert">Could not load posts.</p>
+    if (posts === null) return <p>Loading posts...</p>
+    if (posts.length === 0) return <p>No posts yet.</p>
+
     return (
         <div>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium adipisci asperiores culpa
-            cupiditate deserunt eaque esse eum explicabo molestiae nam nemo nisi, nostrum numquam, pariatur quae
-            quia quod sed vel veritatis voluptates. Aliquam distinctio facere illo laborum libero natus odio officia
-            officiis placeat, provident recusandae rem reprehenderit saepe tempore totam vero, voluptatibus? A ad
-            autem deleniti dignissimos ea error ex, inventore ipsum molestias omnis quae quam quo, repellat,
-            reprehenderit tenetur? A amet aperiam assumenda aut autem, delectus dicta eaque earum explicabo fugit in
-            iusto nulla quas quis quos ratione, rem saepe temporibus ut vitae. Dicta fugit libero maxime quas qui.
+            {posts.map((post) => (
+                <article key={post.id}>
+                    <h2 className="title">{post.title}</h2>
+                    <div className="information">
+                        By {post.user.login}{post.creationTime && ', ' + new Date(post.creationTime).toLocaleString()}
+                    </div>
+                    <div className="body"><p>{post.text}</p></div>
+                </article>
+            ))}
         </div>
     )
 };
