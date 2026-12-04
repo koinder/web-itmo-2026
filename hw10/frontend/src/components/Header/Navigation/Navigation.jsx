@@ -14,7 +14,7 @@ const Navigation = ({login}) => {
                         router("/")
                     }}>Home</a>
                 </li>
-                <li><Link to="/users">Users</Link></li>
+                {login && <li><Link to="/users">Users</Link></li>}
                 {login
                     ?
                     <li>
