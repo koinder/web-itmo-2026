@@ -1,7 +1,7 @@
 import React from 'react';
 
-const Index = ({posts, error}) => {
-    if (error) return <p role="alert">Could not load posts.</p>
+const Index = ({posts, error, reloadPosts}) => {
+    if (error) return <p role="alert">Could not load posts. <button onClick={reloadPosts}>Try again</button></p>
     if (posts === null) return <p>Loading posts...</p>
     if (posts.length === 0) return <p>No posts yet.</p>
 

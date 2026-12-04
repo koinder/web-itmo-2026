@@ -18,11 +18,7 @@ const Navigation = ({login}) => {
                 {login
                     ?
                     <li>
-                        <a href="" onClick={(event)=>{
-                            event.preventDefault()
-                        }}>
-                            Write Post
-                        </a>
+                        <Link to="/writePost">Write Post</Link>
                     </li>
                     : null
                 }
