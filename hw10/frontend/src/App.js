@@ -7,6 +7,7 @@ import axios from "axios";
 import User from "./components/Middle/Main/User/User";
 import {Register} from "./components/Header/EnterOrRegister/EnterOrRegister";
 import WritePost from "./components/Middle/Main/WritePost/WritePost";
+import Post from "./components/Middle/Main/Post/Post";
 
 function App() {
 
@@ -19,10 +20,21 @@ function App() {
                     jwt: jwt
                 }
             }).then((response)=>{
-                if (localStorage.getItem("jwt") !== jwt || !response.data?.login) return
+                if (localStorage.getItem("jwt") !== jwt) return
+                if (!response.data?.login) {
+                    localStorage.removeItem("jwt")
+                    localStorage.removeItem("login")
+                    setLogin(null)
+                    return
+                }
                 localStorage.setItem("login", response.data.login);
                 setLogin(response.data.login)
             }).catch((error)=>{
+                if (localStorage.getItem("jwt") === jwt && (error.response?.status === 401 || error.response?.status === 400)) {
+                    localStorage.removeItem("jwt")
+                    localStorage.removeItem("login")
+                    setLogin(null)
+                }
                 console.log(error)
             }).finally(() => setLogin((currentLogin) => currentLogin ?? null))
         } else {
@@ -63,7 +75,7 @@ function App() {
                     />
                     <Route
                         path="/posts/:id"
-                        element={renderPage()}
+                        element={renderPage(<Post/>)}
                     />
                     <Route
                         exact path={'/enter'}

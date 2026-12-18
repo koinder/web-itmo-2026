@@ -6,7 +6,9 @@ const User = () => {
     const [error, setError] = useState(false)
 
     useEffect(() => {
-        axios.get("/api/users")
+        axios.get("/api/users", {
+            headers: {Authorization: "Bearer " + localStorage.getItem("jwt")}
+        })
             .then((response) => setUsers(response.data))
             .catch(() => setError(true))
     }, [])

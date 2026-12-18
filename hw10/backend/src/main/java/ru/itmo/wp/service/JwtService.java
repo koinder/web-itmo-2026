@@ -7,7 +7,9 @@ import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTCreationException;
 import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.auth0.jwt.interfaces.DecodedJWT;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import ru.itmo.wp.domain.User;
 
 @Service
@@ -32,7 +34,9 @@ public class JwtService {
     }
 
     public User find(String jwt) {
-
+        if (jwt == null || jwt.isEmpty()) {
+            return null;
+        }
         try {
             JWTVerifier verifier = JWT.require(algorithm).build();
 
@@ -41,5 +45,20 @@ public class JwtService {
         } catch (JWTVerificationException exception) {
             return null;
         }
+    }
+
+    public User authenticate(String authorization) {
+        if (authorization == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        }
+        String[] parts = authorization.trim().split(" +", 2);
+        if (parts.length != 2 || !"Bearer".equalsIgnoreCase(parts[0])) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        }
+        User user = find(parts[1]);
+        if (user == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        }
+        return user;
     }
 }

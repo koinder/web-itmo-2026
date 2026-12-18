@@ -3,6 +3,7 @@ package ru.itmo.wp.controller;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -40,18 +41,20 @@ public class PostController {
         return postService.findAll();
     }
 
+    @GetMapping("/posts/{id}")
+    public Post getPost(@PathVariable long id) {
+        Post post = postService.findById(id);
+        if (post == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+        return post;
+    }
+
     @PostMapping("/posts")
     @ResponseStatus(HttpStatus.CREATED)
     public void create(@RequestHeader(value = "Authorization", defaultValue = "") String authorization,
                        @RequestBody @Valid PostForm form, BindingResult bindingResult) {
-        String[] parts = authorization.split(" +", 2);
-        if (parts.length != 2 || !"Bearer".equalsIgnoreCase(parts[0])) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
-        }
-        User author = jwtService.find(parts[1]);
-        if (author == null) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
-        }
+        User author = jwtService.authenticate(authorization);
         if (bindingResult.hasErrors()) {
             throw new ValidationException(bindingResult);
         }
