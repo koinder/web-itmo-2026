@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import Comment from "./Comment/Comment";
 
 const Post = ({post, setPage, showComments = false, addComment}) => {
     const comments = post.comments ?? []
@@ -32,10 +33,7 @@ const Post = ({post, setPage, showComments = false, addComment}) => {
                     {comments.length === 0 ? <p>No comments yet.</p> : (
                         <ul>
                             {comments.map((comment) => (
-                                <li key={comment.id}>
-                                    <strong>{comment.author}</strong>
-                                    <p>{comment.text}</p>
-                                </li>
+                                <Comment key={comment.id} comment={comment}/>
                             ))}
                         </ul>
                     )}

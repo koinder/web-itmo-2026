@@ -20,7 +20,7 @@ function App({users: initialUsers, postsData}) {
 
     const createPost = useCallback((post) => {
         setPosts((posts) => {
-            const maxId = Math.max(...posts.map((post) => post.id)) + 1
+            const maxId = Math.max(0, ...posts.map((post) => post.id)) + 1
             return [...posts, {...post, id: maxId}]
         })
     }, [])
