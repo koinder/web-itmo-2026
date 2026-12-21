@@ -1,24 +1,33 @@
 import React, {useRef, useState} from 'react';
+import {useNavigate} from "react-router-dom";
 
-const WritePost = ({setPage, createPost}) => {
+const WritePost = ({createPost}) => {
 
     const titleInputRef = useRef(null)
     const textInputRef = useRef(null)
     const [error, setError] = useState('')
+    const [submitting, setSubmitting] = useState(false)
+    const router = useNavigate()
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault()
+        if (submitting) return
         const title = titleInputRef.current.value
         const text = textInputRef.current.value
         if (title.trim().length === 0 || text.trim().length === 0) {
             setError('Title or text can not be empty')
             return
         }
-        createPost({
-            title: title,
-            text: text
-        })
-        setPage('index')
+        setSubmitting(true)
+        try {
+            await createPost({title, text})
+            if (titleInputRef.current) router("/")
+        } catch (error) {
+            const message = error.response?.data
+            setError(typeof message === 'string' ? message : 'Could not publish the post')
+        } finally {
+            setSubmitting(false)
+        }
     }
 
     return (
@@ -35,6 +44,7 @@ const WritePost = ({setPage, createPost}) => {
                             <input
                                 autoFocus
                                 id="title"
+                                maxLength={60}
                                 name="title"
                                 ref={titleInputRef}
                                 onChange={() => setError(null)}
@@ -48,6 +58,7 @@ const WritePost = ({setPage, createPost}) => {
                         <div className="value">
                             <textarea
                                 id="text"
+                                maxLength={65000}
                                 name="text"
                                 ref={textInputRef}
                                 onChange={() => setError(null)}
@@ -55,10 +66,10 @@ const WritePost = ({setPage, createPost}) => {
                         </div>
                     </div>
                     <div className="button-field">
-                        <input type="submit" value="Write"/>
+                        <input type="submit" value="Write" disabled={submitting}/>
                     </div>
                     {error
-                        ? <div className={'error'}>{error}</div>
+                        ? <div className={'error'} role="alert">{error}</div>
                         : null
                     }
                 </form>

@@ -23,12 +23,13 @@ const Enter = ({ setLogin}) => {
             password: password
         }).then((response)=>{
             const jwt = response.data
-            localStorage.setItem("jwt", jwt)
             axios.get("/api/jwt", {
                 params: {
                     jwt: jwt
                 }
             }).then((response)=>{
+                if (!loginInputRef.current) return
+                localStorage.setItem("jwt", jwt)
                 setLogin(response.data.login)
                 router("/");
             }).catch((error)=>{

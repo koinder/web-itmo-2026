@@ -1,5 +1,5 @@
 import React from 'react';
-import {useNavigate} from "react-router-dom";
+import {useNavigate, Link} from "react-router-dom";
 
 const Navigation = ({login}) => {
 
@@ -14,15 +14,11 @@ const Navigation = ({login}) => {
                         router("/")
                     }}>Home</a>
                 </li>
-                <li><a href="">Users</a></li>
+                {login && <li><Link to="/users">Users</Link></li>}
                 {login
                     ?
                     <li>
-                        <a href="" onClick={(event)=>{
-                            event.preventDefault()
-                        }}>
-                            Write Post
-                        </a>
+                        <Link to="/writePost">Write Post</Link>
                     </li>
                     : null
                 }
